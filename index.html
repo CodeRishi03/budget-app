@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ledgerly — Basic Budgeting App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">$</span>
+        <div>
+          <h1>Ledgerly</h1>
+          <p class="subtitle">Simple personal budgeting</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <label class="month-picker">
+          <span>Month</span>
+          <input type="month" id="monthFilter" />
+        </label>
+        <button type="button" class="btn btn-secondary" id="loadSampleBtn">Load Sample</button>
+        <button type="button" class="btn btn-secondary" id="exportCsvBtn">Export CSV</button>
+        <button type="button" class="btn btn-danger-ghost" id="clearDataBtn">Clear</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Summary Cards -->
+      <section class="summary-grid" aria-label="Budget summary">
+        <article class="card summary-card">
+          <span class="card-label">Total Income</span>
+          <strong class="card-value positive" id="totalIncome">$0.00</strong>
+        </article>
+        <article class="card summary-card">
+          <span class="card-label">Total Expenses</span>
+          <strong class="card-value negative" id="totalExpenses">$0.00</strong>
+        </article>
+        <article class="card summary-card">
+          <span class="card-label">Net Balance</span>
+          <strong class="card-value" id="netBalance">$0.00</strong>
+        </article>
+        <article class="card summary-card">
+          <span class="card-label">Budget Remaining</span>
+          <strong class="card-value" id="budgetRemaining">$0.00</strong>
+          <span class="card-hint" id="budgetHint">No category limits set</span>
+        </article>
+      </section>
+
+      <div class="main-grid">
+        <!-- Left Column: Add Transaction & Category Budgets -->
+        <div class="left-col">
+          <section class="card" aria-labelledby="addTxHeading">
+            <h2 id="addTxHeading">Add Transaction</h2>
+            <form id="transactionForm" class="tx-form">
+              <div class="segmented" role="radiogroup" aria-label="Transaction type">
+                <label class="seg-option">
+                  <input type="radio" name="type" value="expense" checked />
+                  <span>Expense</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="type" value="income" />
+                  <span>Income</span>
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label class="field">
+                  <span>Amount ($)</span>
+                  <input type="number" id="txAmount" step="0.01" min="0.01" placeholder="0.00" required />
+                </label>
+                <label class="field">
+                  <span>Date</span>
+                  <input type="date" id="txDate" required />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Category</span>
+                <select id="txCategory" required></select>
+              </label>
+
+              <label class="field">
+                <span>Description</span>
+                <input type="text" id="txDescription" maxlength="80" placeholder="e.g., Weekly groceries" required />
+              </label>
+
+              <button type="submit" class="btn btn-primary btn-full">Add Transaction</button>
+            </form>
+          </section>
+
+          <section class="card" aria-labelledby="budgetsHeading">
+            <div class="section-header">
+              <h2 id="budgetsHeading">Monthly Category Limits</h2>
+              <span class="badge-muted" id="totalBudgetedLabel">$0 budgeted</span>
+            </div>
+            <div id="categoryBudgetsList" class="budgets-list"></div>
+          </section>
+        </div>
+
+        <!-- Right Column: Spending Breakdown & Transactions -->
+        <div class="right-col">
+          <section class="card" aria-labelledby="breakdownHeading">
+            <div class="section-header">
+              <h2 id="breakdownHeading">Spending Breakdown</h2>
+              <span class="badge-muted" id="breakdownTotal">$0.00</span>
+            </div>
+            <div id="spendingChart" class="chart-area"></div>
+          </section>
+
+          <section class="card" aria-labelledby="historyHeading">
+            <div class="section-header wrap">
+              <h2 id="historyHeading">Transactions</h2>
+              <div class="filters">
+                <input type="search" id="searchInput" placeholder="Search..." aria-label="Search transactions" />
+                <select id="typeFilter" aria-label="Filter by type">
+                  <option value="all">All Types</option>
+                  <option value="expense">Expenses</option>
+                  <option value="income">Income</option>
+                </select>
+                <select id="categoryFilter" aria-label="Filter by category">
+                  <option value="all">All Categories</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="tx-list-wrapper">
+              <ul id="transactionList" class="tx-list"></ul>
+              <p id="emptyState" class="empty-state" hidden>
+                No transactions for this month yet. Add one on the left or click <strong>Load Sample</strong>.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
